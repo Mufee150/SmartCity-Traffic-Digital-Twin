@@ -1,0 +1,39 @@
+# Firebase Cloud - Quick Switch Guide
+
+## Currently Using: MOCK MODE (No Real Cloud)
+
+To switch to REAL FIREBASE CLOUD when ready:
+
+1. Generate fresh service account key from Firebase Console
+2. Replace `firebase-credentials.json` 
+3. Edit `dashboard/app.py` line 10:
+   
+   Change:
+   ```python
+   from cloud.firebase_config import FirebaseConfig
+   ```
+   
+   To:
+   ```python
+   from cloud.firebase_real import RealFirebaseConfig as FirebaseConfig
+   ```
+
+4. Edit `dashboard/app.py` line 40:
+   
+   Change:
+   ```python
+   firebase.initialize()
+   ```
+   
+   To:
+   ```python
+   firebase.initialize('cloud/firebase-credentials.json')
+   ```
+
+5. Restart dashboard
+
+## Files:
+- `firebase_config.py` = Mock (current)
+- `firebase_real.py` = Real cloud (ready)
+- `test_firebase.py` = Test script
+- `FIREBASE_READY.md` = Full instructions

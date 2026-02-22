@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚦 Traffic Digital Twin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🚦 Traffic Digital Twin Dashboard</h1>
+            <p class="subtitle">Real-time Smart City Traffic Monitoring & Prediction</p>
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot"></span>
+                <span id="statusText">Connecting...</span>
+            </div>
+        </header>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🚗</div>
+                <div class="stat-content">
+                    <h3 id="totalVehicles">0</h3>
+                    <p>Total Vehicles</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏎️</div>
+                <div class="stat-content">
+                    <h3 id="avgSpeed">0</h3>
+                    <p>Avg Speed (km/h)</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📡</div>
+                <div class="stat-content">
+                    <h3 id="activeSensors">0</h3>
+                    <p>Active Sensors</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3 id="totalReadings">0</h3>
+                    <p>Total Readings</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Live Sensors -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>📡 Live Sensor Data</h2>
+                    <button class="refresh-btn" onclick="refreshData()">🔄 Refresh</button>
+                </div>
+                <div id="sensorsContainer" class="sensors-container">
+                    <p class="loading">Loading sensors...</p>
+                </div>
+            </div>
+
+            <!-- ML Predictions -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>🤖 AI Predictions</h2>
+                    <button class="train-btn" onclick="trainModel()">🎓 Train Model</button>
+                </div>
+                <div id="predictionsContainer" class="predictions-container">
+                    <p class="loading">Collecting data for predictions...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-grid">
+            <div class="panel chart-panel">
+                <h2>📈 Traffic Flow Trends</h2>
+                <canvas id="trafficChart"></canvas>
+            </div>
+            <div class="panel chart-panel">
+                <h2>🚦 Congestion Distribution</h2>
+                <canvas id="congestionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Last Updated: <span id="lastUpdate">Never</span></p>
+            <p>Built with ❤️ for Smart City Innovation</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

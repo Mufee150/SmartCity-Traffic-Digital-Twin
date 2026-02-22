@@ -1,0 +1,6 @@
+# Important: Keep your Firebase credentials secure!
+firebase-credentials.json
+*.json
+__pycache__/
+*.pyc
+.env
